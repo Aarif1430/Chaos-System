@@ -1,0 +1,152 @@
+:root {
+  --bg: #fcfcfd;
+  --text: #1b1d29;
+  --muted: #676b7d;
+  --line: #d5d8e3;
+  --ink: #2a3fc9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12131a;
+    --text: #e3e5ee;
+    --muted: #9296a9;
+    --line: #3a3d4d;
+    --ink: #98a6ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.6 'Instrument Sans', system-ui, sans-serif;
+}
+
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--ink);
+}
+
+.note {
+  font-size: 0.875rem;
+}
+
+.simulation {
+  --other: #d9622b;
+  margin: 1.5rem 0 2.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .simulation {
+    --other: #ff9a66;
+  }
+}
+
+canvas,
+svg {
+  display: block;
+  width: 100%;
+}
+
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 3rem;
+  margin: 1rem 0;
+}
+
+dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+#axes {
+  fill: var(--muted);
+  stroke: none;
+  font-size: 14px;
+}
+
+@media (max-width: 36rem) {
+  #axes {
+    font-size: 21px;
+  }
+}
+
+#axes line {
+  stroke: var(--line);
+}
+
+#line {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+}
+
+.controls label {
+  margin-left: 0.5rem;
+  color: var(--muted);
+}
+
+select {
+  margin-left: 0.3rem;
+}
+
+button,
+select {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:enabled,
+select:hover {
+  border-color: var(--ink);
+}
+
+button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
